@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import configparser
 import datetime
 import json
 import os
@@ -75,6 +76,8 @@ def setup_workspace(legacy_repo, corpus_path):
 
 
 def load_legacy_module(legacy_repo, workspace):
+    if not hasattr(configparser.RawConfigParser, "readfp"):
+        configparser.RawConfigParser.readfp = configparser.RawConfigParser.read_file
     legacy_bin = os.path.join(legacy_repo, "bin")
     if legacy_bin not in sys.path:
         sys.path.insert(0, legacy_bin)

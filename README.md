@@ -109,21 +109,19 @@ go vet ./...
 
 ## Benchmarks
 
-Go-native benchmarks run on the [NASA Kennedy Space Center access logs](https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html) (1.89M lines, 196 MB). A 10K-line sample is included in the repo:
+Go-native benchmarks run on the [NASA Kennedy Space Center access logs](https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html) (1.89M lines, 205 MB). A 10K-line sample is included in the repo:
 
 ```sh
 go test -bench=. -benchmem ./internal/analysis/
 ```
 
-On the full NASA dataset (~52 MB/s, ~480K lines/sec). See [`benchmark/README.md`](./benchmark/README.md) for details.
-
-A cross-language parity harness is also available for comparing against the Python baseline:
+For a reproducible full-log comparison against a matched single-pass Python baseline, run:
 
 ```sh
-BENCH_BASELINE_PYTHON=/path/to/python \
-BENCH_LEGACY_REPO=/path/to/web-log-parser \
-go run ./cmd/bench run --scenario synthetic-small
+./benchmark/run_nasa_comparison.sh
 ```
+
+The script downloads the [July 1995 NASA log](https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz) over HTTPS, verifies its SHA-256, builds the Go benchmark CLI once, and runs `benchmark/scenarios/nasa-http-jul95.json`. The Python baseline reference is [JeffXue/web-log-parser](https://github.com/JeffXue/web-log-parser) at commit `904f838ddce5defc8715f2e444063520b7b0d612`. See [`benchmark/README.md`](./benchmark/README.md) for the full methodology, checksums, and legacy fixture commands.
 
 ## License
 

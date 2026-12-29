@@ -42,9 +42,19 @@ Each publishable bundle includes the manifest, fairness proof, normalized summar
 A fresh clone of `github.com/sagaragas/parser-go` does not assume mission-local paths or sibling checkouts. To run the committed baseline-vs-rewrite scenarios yourself:
 
 1. Install Go 1.26 or newer, or point `BENCH_GO_BINARY` / `--go-binary` at the Go binary you want the harness to use.
-2. Create a compatibility environment for the legacy Python baseline and point `BENCH_BASELINE_PYTHON` / `--baseline-python` at that interpreter.
-3. Clone the legacy Python repo separately and point `BENCH_LEGACY_REPO` / `--legacy-repo` at that checkout.
+2. Use a Python interpreter for the baseline and point `BENCH_BASELINE_PYTHON` / `--baseline-python` at it.
+3. For `synthetic-small` and `homelab-jellyfin-illustrative`, clone [JeffXue/web-log-parser](https://github.com/JeffXue/web-log-parser) at commit `904f838ddce5defc8715f2e444063520b7b0d612` and point `BENCH_LEGACY_REPO` / `--legacy-repo` at that checkout. Install its Python dependencies with `pip install numpy jinja2 requests`.
 4. Run `go run ./cmd/bench run --scenario synthetic-small` or switch the scenario id to another committed file under `benchmark/scenarios/`.
+
+## Reproducing the full NASA comparison
+
+The full July 1995 NASA log scenario is `benchmark/scenarios/nasa-http-jul95.json`. Run it from the repository root:
+
+```sh
+./benchmark/run_nasa_comparison.sh
+```
+
+The script downloads [NASA_access_log_Jul95.gz](https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz) over HTTPS, verifies its SHA-256, builds `benchmark/results/bin/parsergo-bench` before timing, and runs the matched single-pass Python baseline at `benchmark/support/matched_python_baseline.py` against the Go parser. The Python baseline uses the same named-group pattern, health-check filter, canonical summary, and workload accounting as `internal/analysis/engine.go`. The script writes results under `benchmark/results/nasa-http-jul95-<timestamp>/` and prints parity, fairness, and mean wall-time results.
 
 The harness writes runtime output under `benchmark/results/`. That directory stays gitignored in both the internal mission checkout and the staged public repo.
 
