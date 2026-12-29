@@ -1,0 +1,80 @@
+{
+  "id": "nasa-http-jul95",
+  "description": "Full July 1995 NASA Kennedy Space Center HTTP access log compared against a matched single-pass Python baseline.",
+  "kind": "public",
+  "corpus": {
+    "id": "nasa-http-jul95-v1",
+    "path": "benchmark/corpora/nasa/NASA_access_log_Jul95",
+    "format": "combined",
+    "profile": "default"
+  },
+  "normalization": {
+    "id": "canonical-summary-v1",
+    "path": "benchmark/normalization/canonical-summary-v1.json"
+  },
+  "evidence": {
+    "publishable": true,
+    "representation": "representative",
+    "capture_window": "1995-07-01/1995-07-31",
+    "traffic_mix_summary": "Full July 1995 NASA Kennedy Space Center HTTP access log from the Internet Traffic Archive (1,891,715 lines, 205,242,368 bytes).",
+    "source_label": "nasa-http"
+  },
+  "baseline": {
+    "name": "matched-python-baseline",
+    "command": [
+      "{{baseline_python}}",
+      "{{repo_root}}/benchmark/support/matched_python_baseline.py",
+      "--corpus",
+      "{{corpus}}",
+      "--out",
+      "{{output}}"
+    ],
+    "version_command": [
+      "{{baseline_python}}",
+      "--version"
+    ],
+    "required_paths": [
+      "{{repo_root}}/benchmark/support/matched_python_baseline.py"
+    ],
+    "controls": {
+      "warmup_iterations": 1,
+      "measured_iterations": 2,
+      "cache_posture": "cold",
+      "concurrency": 1,
+      "max_procs": 1
+    }
+  },
+  "rewrite": {
+    "name": "parsergo-rewrite",
+    "command": [
+      "{{repo_root}}/benchmark/results/bin/parsergo-bench",
+      "impl",
+      "rewrite",
+      "--corpus",
+      "{{corpus}}",
+      "--out",
+      "{{output}}",
+      "--format",
+      "{{format}}",
+      "--profile",
+      "{{profile}}"
+    ],
+    "version_command": [
+      "{{go_binary}}",
+      "version"
+    ],
+    "working_dir": "{{repo_root}}",
+    "required_paths": [
+      "{{repo_root}}/benchmark/results/bin/parsergo-bench",
+      "{{repo_root}}/cmd/bench/main.go"
+    ],
+    "repo_path": "{{repo_root}}",
+    "controls": {
+      "warmup_iterations": 1,
+      "measured_iterations": 2,
+      "cache_posture": "cold",
+      "concurrency": 1,
+      "max_procs": 1
+    }
+  }
+}

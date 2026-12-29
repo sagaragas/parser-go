@@ -149,7 +149,7 @@ func TestSortReportIndexItemsNewestFirstAndStableByID(t *testing.T) {
 func TestReportsIndexNewestFirst(t *testing.T) {
 	handler, analysisHandler, store := setupReportHandler()
 
-	base := time.Date(2026, time.March, 28, 12, 0, 0, 0, time.UTC)
+	base := time.Now().UTC().Truncate(time.Second)
 	reports := []struct {
 		id        string
 		createdAt time.Time
